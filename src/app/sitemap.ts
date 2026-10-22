@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
 import { guides } from "@/data/updates";
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
-  /\/$/,
-  "",
-);
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000"
+).replace(/\/$/, "");
 
 const routes = [
   { path: "", priority: 1 },

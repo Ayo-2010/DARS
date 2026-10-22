@@ -11,7 +11,24 @@
  * with the institution's verified information before launch.
  */
 
-const env = (key: string) => (process.env[key] ?? "").trim();
+/**
+ * Only statically referenced `process.env.NEXT_PUBLIC_*` expressions are
+ * inlined by Next.js. These must stay as direct member expressions: the same
+ * values are needed in client components (the header, the floating button and
+ * the enquiry forms all build WhatsApp links in the browser).
+ *
+ * A dynamic lookup such as process.env[key] works on the server but resolves
+ * to undefined in the browser bundle.
+ */
+const env = {
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
+  whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY ?? "",
+  phone: process.env.NEXT_PUBLIC_PHONE ?? "",
+  email: process.env.NEXT_PUBLIC_EMAIL ?? "",
+  instagram: process.env.NEXT_PUBLIC_INSTAGRAM ?? "",
+  facebook: process.env.NEXT_PUBLIC_FACEBOOK ?? "",
+  youtube: process.env.NEXT_PUBLIC_YOUTUBE ?? "",
+};
 
 const digitsOnly = (value: string) => value.replace(/\D/g, "");
 
@@ -29,10 +46,10 @@ export const siteConfig = {
      * One shared number, as confirmed in the brief. The same number is
      * used for both divisions; only the prefilled WhatsApp message changes.
      */
-    whatsappNumber: digitsOnly(env("NEXT_PUBLIC_WHATSAPP_NUMBER")),
-    whatsappDisplay: env("NEXT_PUBLIC_WHATSAPP_DISPLAY"),
-    phone: env("NEXT_PUBLIC_PHONE"),
-    email: env("NEXT_PUBLIC_EMAIL"),
+    whatsappNumber: digitsOnly(env.whatsappNumber),
+    whatsappDisplay: env.whatsappDisplay.trim(),
+    phone: env.phone.trim(),
+    email: env.email.trim(),
     campusName: "DARS Main Campus",
     addressLines: ["Main Campus", "Full address shared on enquiry"],
     visitNote:
@@ -42,9 +59,9 @@ export const siteConfig = {
   },
 
   socials: [
-    { label: "Instagram", href: env("NEXT_PUBLIC_INSTAGRAM") },
-    { label: "Facebook", href: env("NEXT_PUBLIC_FACEBOOK") },
-    { label: "YouTube", href: env("NEXT_PUBLIC_YOUTUBE") },
+    { label: "Instagram", href: env.instagram.trim() },
+    { label: "Facebook", href: env.facebook.trim() },
+    { label: "YouTube", href: env.youtube.trim() },
   ].filter((social) => social.href.length > 0),
 
   divisions: {
