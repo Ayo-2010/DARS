@@ -7,6 +7,35 @@
 
 Both divisions share the brand, the campus and the office, but every page makes the distinction explicit: different programmes, teachers, timetables and admissions journeys.
 
+[![DARS homepage](docs/preview.jpg)](https://dars-pink-two.vercel.app)
+
+**Live:** https://dars-pink-two.vercel.app
+
+## The problem
+
+A school that runs both a formal academic programme and an evening madrasah has a positioning problem: to a parent, these are two different decisions, but they share one name, one campus and one office. A single generic "welcome to our school" page makes both offers harder to understand.
+
+DARS treats the two divisions as first-class destinations. Each has its own landing page, programmes, teachers, timetable and admissions path, while the shared brand, contact number and enquiry flow keep the institution coherent. Nothing about staff, fees or term dates is invented — unverified facts are left to the administration.
+
+## At a glance
+
+- Next.js 16 App Router, React 19, TypeScript in strict mode
+- Statically generated pages; no database or client-side data fetching
+- Plain global CSS design system, not a utility framework
+- Typed content in `src/data` for both divisions
+- One context-aware WhatsApp entry point for every enquiry
+- Accessibility checked with axe at desktop and mobile
+
+The full stack, page map, content model and deployment notes are documented below.
+
+## What I'd do next
+
+1. **Publish verified teacher profiles** as soon as the school supplies names and consent, using the existing directory structure.
+2. **Add a term calendar** with dates, holidays and assessment weeks — the most requested fact the site currently defers.
+3. **Turn admissions into a tracked application** with a reference number and status, not just a WhatsApp handoff.
+4. **Give the office a content editor** for news and notices so announcements do not need a developer.
+5. **Add a lightweight analytics view** for admissions journeys, measured without third-party tracking where possible.
+
 ---
 
 ## Stack
