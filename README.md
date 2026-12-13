@@ -11,6 +11,17 @@ Both divisions share the brand, the campus and the office, but every page makes 
 
 **Live:** https://dars-pink-two.vercel.app
 
+## Screenshots
+
+### Homepage
+![Homepage](./assets/screenshots/homepage.png)
+
+### School division
+![School division](./assets/screenshots/school.png)
+
+### Mobile view
+![Mobile view](./assets/screenshots/mobile.png)
+
 ## The problem
 
 A school that runs both a formal academic programme and an evening madrasah has a positioning problem: to a parent, these are two different decisions, but they share one name, one campus and one office. A single generic "welcome to our school" page makes both offers harder to understand.
