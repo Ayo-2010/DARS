@@ -17,6 +17,20 @@ A school that runs both a formal academic programme and an evening madrasah has 
 
 DARS treats the two divisions as first-class destinations. Each has its own landing page, programmes, teachers, timetable and admissions path, while the shared brand, contact number and enquiry flow keep the institution coherent. Nothing about staff, fees or term dates is invented — unverified facts are left to the administration.
 
+## What it is
+
+- **Two divisions, one site** — a morning school (`/school`) and an evening
+  madrasah (`/madrasah`), each with its own programmes, teachers, timetable and
+  admissions journey.
+- **Programme and admissions pages** — what each division teaches and how to apply,
+  without mixing the two audiences.
+- **Teacher directory** — staff profiles that state which division and subjects
+  they belong to.
+- **One WhatsApp entry point** — every enquiry reaches the same office, with
+  division-specific prefill text so the reply starts in context.
+- **Typed content layer** — copy and people live in `src/data`, not in JSX.
+- **Accessible by default** — automated axe checks at desktop and mobile.
+
 ## At a glance
 
 - Next.js 16 App Router, React 19, TypeScript in strict mode
